@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+            position: relative;
+        }
+
+        h2 { color: #4a4a4a; margin-bottom: 30px; }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 100px; /* Space for the button to move */
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #757575;
+            position: absolute; /* Crucial for movement */
+        }
+
+        .snarky-text {
+            margin-top: 20px;
+            font-style: italic;
+            color: #9c27b0;
+            height: 20px;
+        }
+
+        .success-gif {
+            display: none;
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="card">
+    <div id="main-content">
+        <div style="font-size: 40px;">🐻❤️</div>
+        <h2 id="question">Priya my love, will you be my Valentine?</h2>
+        
+        <div class="btn-container">
+            <button id="yesBtn">Yes ✨</button>
+            <button id="noBtn">No 🙈</button>
+        </div>
+
+        <p class="snarky-text" id="message">"No" seems a bit shy 😈</p>
+    </div>
+
+    <div id="success-content" style="display: none;">
+        <h2 style="color: #ff4081;">It's a date then!</h2>
+        <p>Knew you'd say yes</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJpbmZ1YXJ5M3JleWJ5ZzR3eHByYmtxeXp4ZzB4eGZ4eGZ4eGZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l0MYt5jPR6QX5pnqM/giphy.gif" class="success-gif" style="display: block;">
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const message = document.getElementById('message');
+    const mainContent = document.getElementById('main-content');
+    const successContent = document.getElementById('success-content');
+
+    const snarkyRemarks = [
+        "Haha, nice try!",
+        "You can't escape love!",
+        "Just say Yes already!",
+        "Still trying? 😂",
+        "Nope, not today!"
+    ];
+    let remarkIndex = 0;
+
+    // Function to move the "No" button
+    function moveButton() {
+        // Calculate random positions within the container
+        const container = document.getElementById('card');
+        const maxX = container.clientWidth - noBtn.clientWidth - 20;
+        const maxY = container.clientHeight - noBtn.clientHeight - 20;
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+
+        // Cycle through remarks
+        message.innerText = snarkyRemarks[remarkIndex];
+        remarkIndex = (remarkIndex + 1) % snarkyRemarks.length;
+    }
+
+    // Trigger on hover (desktop) or touch (mobile)
+    noBtn.addEventListener('mouseover', moveButton);
+    noBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault(); // Prevents clicking on mobile
+        moveButton();
+    });
+
+    // Handle the "Yes" click
+    yesBtn.addEventListener('click', () => {
+        mainContent.style.display = 'none';
+        successContent.style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
